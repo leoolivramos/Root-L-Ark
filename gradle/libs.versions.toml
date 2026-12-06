@@ -1,0 +1,16 @@
+[versions]
+bouncycastle = "1.79"
+picocli = "4.7.6"
+zstd = "1.5.6-8"
+junit = "5.11.4"
+jmh = "1.37"
+
+[libraries]
+bouncycastle-prov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+picocli = { module = "info.picocli:picocli", version.ref = "picocli" }
+zstd-jni = { module = "com.github.luben:zstd-jni", version.ref = "zstd" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+jmh-core = { module = "org.openjdk.jmh:jmh-core", version.ref = "jmh" }
+jmh-annprocess = { module = "org.openjdk.jmh:jmh-generator-annprocess", version.ref = "jmh" }
