@@ -4,7 +4,7 @@ plugins {
 
 allprojects {
     group = "io.rootl"
-    version = "0.1.0-SNAPSHOT"
+    version = "1.0.0"
 
     repositories {
         mavenCentral()
