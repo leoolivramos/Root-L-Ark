@@ -44,7 +44,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Shared cryptographic, manifest, and streaming container assembly helpers for application use cases.
+ * Centraliza autenticação, abertura e selagem de manifesto, cópia verificada de frames
+ * e montagem em streaming para os casos de uso da camada de aplicação.
  */
 public final class ContainerCryptoSupport {
     private static final String DEFAULT_MIME = "application/octet-stream";

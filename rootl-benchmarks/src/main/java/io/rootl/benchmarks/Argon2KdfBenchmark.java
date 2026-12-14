@@ -16,7 +16,7 @@ import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
 
 /**
- * Benchmarks Argon2id key derivation latency under RootL Ark v1 default parameters (64 MiB, 3 iterations).
+ * Mede a latência da derivação de chave Argon2id sob os parâmetros padrão do RootL Ark v1 (64 MiB, 3 iterações).
  */
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)

@@ -7,7 +7,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Objects;
 
-/** Computes domain-separated SHA-256 digests for encrypted chunks and empty objects. */
+/** Calcula digests SHA-256 com separação de domínio para chunks cifrados e objetos vazios. */
 public final class ChunkLeafDigest {
     private static final byte CHUNK_PREFIX = 0x00;
     private static final byte EMPTY_OBJECT_PREFIX = 0x02;

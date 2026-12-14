@@ -1,6 +1,6 @@
 package io.rootl.core.ports;
 
-/** Port for cryptographically secure random byte generation. */
+/** Porta para geração criptograficamente segura de bytes aleatórios (CSPRNG). */
 public interface RandomGeneratorPort {
     byte[] nextBytes(int length);
 }

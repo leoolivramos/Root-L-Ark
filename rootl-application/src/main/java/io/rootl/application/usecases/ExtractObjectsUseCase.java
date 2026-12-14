@@ -26,8 +26,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Use case for selectively extracting one object or all objects from a .rootl container,
- * enforcing path-traversal protection and cryptographic/Merkle verification before committing files to disk.
+ * Caso de uso para extrair um objeto específico ou todo o conteúdo do contêiner `.rootl`,
+ * bloqueando *path traversal* e validando GCM e Merkle antes de confirmar os arquivos em disco.
  */
 public final class ExtractObjectsUseCase {
     private static final int IO_BUFFER_BYTES = 64 * 1024;

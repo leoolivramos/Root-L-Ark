@@ -3,7 +3,7 @@ package io.rootl.application.container;
 import io.rootl.core.domain.ContainerLimits;
 import io.rootl.core.exceptions.SecurityLimitExceededException;
 
-/** Options controlling KDF cost parameters, chunk size, and overwrite behavior on container creation. */
+/** Opções de custo KDF, tamanho de chunk e sobrescrita utilizadas na criação de um contêiner. */
 public record ContainerCreationOptions(
         int kdfMemoryKiB,
         int kdfIterations,

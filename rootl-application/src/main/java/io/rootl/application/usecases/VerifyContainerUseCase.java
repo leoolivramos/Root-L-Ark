@@ -24,8 +24,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Use case for verifying container structural layout, global Merkle root, per-object Merkle trees,
- * and full chunk-level AES-256-GCM authentication and decompression bounds.
+ * Caso de uso para auditar o layout estrutural do contêiner, a raiz global de Merkle, as árvores de cada objeto
+ * e a autenticação AES-256-GCM com limites de descompressão em todos os chunks.
  */
 public final class VerifyContainerUseCase {
     private final ContainerCryptoSupport support;

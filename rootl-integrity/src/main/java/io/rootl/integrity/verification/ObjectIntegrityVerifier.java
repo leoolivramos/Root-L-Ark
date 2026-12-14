@@ -12,8 +12,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Streaming object-level and chunk-level integrity verifier combining SHA-256 Merkle verification
- * with optional AEAD authentication and reconstructed size checks.
+ * Verificador em streaming por objeto e por chunk, combinando validação da árvore de Merkle SHA-256
+ * com checagem opcional da autenticação AEAD e do tamanho reconstruído.
  */
 public final class ObjectIntegrityVerifier {
     public record ChunkRecord(
@@ -96,7 +96,7 @@ public final class ObjectIntegrityVerifier {
 
     @FunctionalInterface
     public interface ChunkContentVerifier {
-        /** Authenticates (and optionally decompresses) a chunk, returning the reconstructed plaintext byte length. */
+        /** Autentica (e descomprime, quando aplicável) o chunk, retornando o tamanho do texto claro reconstruído. */
         int verifyAndMeasurePlaintext(int chunkIndex, byte[] nonce, byte[] ciphertextWithTag, int plaintextLength);
     }
 

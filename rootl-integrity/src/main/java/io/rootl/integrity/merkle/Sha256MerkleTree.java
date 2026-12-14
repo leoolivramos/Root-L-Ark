@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Domain-separated SHA-256 Merkle tree (0x00 leaf prefix, 0x01 internal node prefix).
- * Odd nodes are promoted directly without duplication to avoid second-preimage ambiguity.
+ * Árvore de Merkle SHA-256 com separação de domínio ({@code 0x00} para folhas, {@code 0x01} para nós internos).
+ * Nós ímpares são promovidos diretamente sem duplicação para evitar ambiguidade de segunda pré-imagem.
  */
 public final class Sha256MerkleTree implements IntegrityTreePort {
     private static final byte LEAF_PREFIX = 0x00;
@@ -33,7 +33,7 @@ public final class Sha256MerkleTree implements IntegrityTreePort {
         return current.getFirst();
     }
 
-    /** Computes the container global Merkle root over object roots ordered by {@code objectId}. */
+    /** Calcula a raiz Merkle global do contêiner sobre as raízes dos objetos ordenadas por {@code objectId}. */
     public byte[] computeGlobalRoot(List<ObjectMetadata> entries) {
         Objects.requireNonNull(entries, "entries must not be null");
         List<byte[]> sortedObjectRoots = entries.stream()
@@ -43,7 +43,7 @@ public final class Sha256MerkleTree implements IntegrityTreePort {
         return computeRoot(sortedObjectRoots);
     }
 
-    /** Generates an inclusion proof for the leaf at {@code leafIndex}. */
+    /** Gera uma prova de inclusão para a folha localizada na posição {@code leafIndex}. */
     public MerkleProof generateProof(List<byte[]> leafHashes, int leafIndex) {
         Objects.requireNonNull(leafHashes, "leafHashes must not be null");
         if (leafHashes.isEmpty()) {
@@ -72,7 +72,7 @@ public final class Sha256MerkleTree implements IntegrityTreePort {
         return new MerkleProof(leafIndex, leafHashes.size(), leafHashes.get(leafIndex), current.getFirst(), steps);
     }
 
-    /** Verifies a {@link MerkleProof} in constant time against its expected root. */
+    /** Verifica em tempo constante se a {@link MerkleProof} confere com a raiz esperada. */
     public boolean verifyProof(MerkleProof proof) {
         Objects.requireNonNull(proof, "proof must not be null");
         byte[] acc = sha256(LEAF_PREFIX, proof.leafHash());

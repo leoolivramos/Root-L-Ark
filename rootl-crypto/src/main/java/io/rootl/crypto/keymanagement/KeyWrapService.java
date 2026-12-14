@@ -8,8 +8,8 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Wraps and unwraps the 256-bit DEK using a KEK via AES-256-GCM, binding the
- * external 64-byte container header and wrap metadata as AAD.
+ * Protege e desempacota a DEK de 256 bits usando a KEK via AES-256-GCM, vinculando
+ * os 64 bytes do cabeçalho externo e os metadados de wrap como AAD.
  */
 public final class KeyWrapService {
     public static final int ALG_AES_256_GCM = 0x01;

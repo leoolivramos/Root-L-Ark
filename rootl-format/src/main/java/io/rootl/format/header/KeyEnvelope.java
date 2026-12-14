@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Deterministic 64-byte binary codec for the Key Envelope section of a .rootl v1 container.
+ * Codec binário determinístico de 64 bytes para a seção Key Envelope de um contêiner `.rootl` v1.
  */
 public record KeyEnvelope(
         int wrapAlgorithm,

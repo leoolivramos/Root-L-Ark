@@ -6,7 +6,7 @@ import io.rootl.core.exceptions.InvalidFormatException;
 import io.rootl.core.exceptions.SecurityLimitExceededException;
 import java.util.Objects;
 
-/** Bounded Zstandard chunk compressor and decompressor preventing zip-bomb memory exhaustion. */
+/** Compressor e descompressor Zstandard com limites rígidos por chunk para prevenir exaustão de memória (zip-bomb). */
 public final class ZstdChunkCodec {
     private static final int DEFAULT_COMPRESSION_LEVEL = 3;
 

@@ -1,6 +1,6 @@
 package io.rootl.core.domain;
 
-/** Defensive limits and defaults aligned with ROOTL Format v1 specification. */
+/** Limites defensivos e valores padrão definidos pela especificação ROOTL Format v1. */
 public final class ContainerLimits {
     public static final int DEFAULT_CHUNK_SIZE_BYTES = 4 * 1024 * 1024;
     public static final int MIN_CHUNK_SIZE_BYTES = 64 * 1024;

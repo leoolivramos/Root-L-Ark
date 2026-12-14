@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Inclusion proof authenticating a single leaf hash against a SHA-256 Merkle root.
+ * Prova de inclusão que autentica o hash de uma folha específica em relação a uma raiz Merkle SHA-256.
  */
 public record MerkleProof(
         int leafIndex,

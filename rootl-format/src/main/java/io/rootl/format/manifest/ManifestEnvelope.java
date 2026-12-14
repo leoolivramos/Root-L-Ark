@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Binary envelope framing the encrypted manifest and its GCM authentication tag.
+ * Envelope binário que enquadra o manifesto criptografado junto com seu nonce e tag de autenticação GCM.
  */
 public record ManifestEnvelope(
         int manifestVersion,

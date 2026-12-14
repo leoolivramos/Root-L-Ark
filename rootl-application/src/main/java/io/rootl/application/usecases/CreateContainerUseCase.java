@@ -19,7 +19,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
 
-/** Use case for creating an empty, encrypted .rootl container protected by a master password. */
+/** Caso de uso para criar um contêiner `.rootl` vazio, criptografado e protegido pela senha-mestra. */
 public final class CreateContainerUseCase {
     private final ContainerCryptoSupport support;
 

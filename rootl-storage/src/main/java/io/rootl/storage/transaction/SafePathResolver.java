@@ -4,7 +4,7 @@ import io.rootl.core.exceptions.SecurityLimitExceededException;
 import java.nio.file.Path;
 import java.util.Objects;
 
-/** Resolves stored relative paths safely to prevent path traversal during extraction. */
+/** Resolve caminhos relativos armazenados com segurança para impedir ataques de *path traversal* durante a extração. */
 public final class SafePathResolver {
     private SafePathResolver() {
     }

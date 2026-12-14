@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Container inspection summary combining public header/footer metadata with
- * optional authenticated manifest statistics when unlocked with a password.
+ * Resumo de inspeção do contêiner, unindo metadados públicos do cabeçalho e rodapé
+ * às estatísticas autenticadas do manifesto quando o cofre é aberto com senha.
  */
 public record ContainerInfo(
         int formatMajor,

@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * Use case for removing one or more objects from a .rootl container and rebuilding the container atomically.
+ * Caso de uso para remover um ou mais objetos de um contêiner `.rootl` e reconstruir o arquivo atomicamente.
  */
 public final class RemoveObjectsUseCase {
     private final ContainerCryptoSupport support;

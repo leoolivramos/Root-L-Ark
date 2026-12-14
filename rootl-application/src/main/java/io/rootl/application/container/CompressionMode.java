@@ -1,6 +1,6 @@
 package io.rootl.application.container;
 
-/** Compression selection mode when adding objects to a container. */
+/** Política de compressão aplicada ao adicionar arquivos ao contêiner. */
 public enum CompressionMode {
     AUTO,
     NONE,

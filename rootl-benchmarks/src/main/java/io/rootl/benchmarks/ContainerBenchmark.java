@@ -30,8 +30,8 @@ import org.openjdk.jmh.annotations.TearDown;
 import org.openjdk.jmh.annotations.Warmup;
 
 /**
- * End-to-end JMH benchmarks measuring streaming container creation/ingestion,
- * full cryptographic + Merkle verification, Merkle-only verification, and extraction.
+ * Benchmarks JMH ponta a ponta para medir criação e ingestão em streaming,
+ * verificação completa (criptográfica + Merkle), verificação Merkle-only e extração.
  */
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)

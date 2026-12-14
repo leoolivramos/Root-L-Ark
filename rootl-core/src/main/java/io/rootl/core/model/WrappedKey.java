@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Cryptographic representation of a wrapped DEK (algorithm, nonce, ciphertext, and GCM tag),
- * independent of binary framing.
+ * Representação criptográfica de uma DEK encapsulada (algoritmo, nonce, chave cifrada e tag GCM),
+ * independente do layout binário do arquivo.
  */
 public record WrappedKey(
         int algorithm,

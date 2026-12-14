@@ -24,8 +24,8 @@ import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
- * Use case for adding files or recursive directories into an existing .rootl container,
- * optionally replacing existing paths, while preserving untouched objects via streaming frame copies.
+ * Caso de uso para adicionar arquivos ou diretórios recursivamente a um contêiner `.rootl`,
+ * com opção de substituição e preservação dos objetos inalterados via cópia em streaming.
  */
 public final class AddObjectsUseCase {
     public record AddResult(int addedCount, int replacedCount, int totalObjects) {

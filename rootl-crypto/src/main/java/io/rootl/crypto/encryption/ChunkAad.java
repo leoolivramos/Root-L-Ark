@@ -9,8 +9,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 
 /**
- * Builds canonical Additional Authenticated Data (AAD) for each object chunk,
- * binding container, version, object identity, chunk order, length, and compression.
+ * Constrói os dados adicionais autenticados (AAD) de cada chunk, vinculando
+ * contêiner, versão, identidade do objeto, índice, tamanho e algoritmo de compressão.
  */
 public final class ChunkAad {
     private static final byte[] DOMAIN_TAG = "ROOTL-CHUNK-V1".getBytes(StandardCharsets.US_ASCII);

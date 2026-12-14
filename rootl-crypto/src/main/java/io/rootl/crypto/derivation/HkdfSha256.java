@@ -9,7 +9,7 @@ import org.bouncycastle.crypto.digests.SHA256Digest;
 import org.bouncycastle.crypto.generators.HKDFBytesGenerator;
 import org.bouncycastle.crypto.params.HKDFParameters;
 
-/** HKDF-SHA-256 (RFC 5869) subkey derivation with explicit RootL Ark domain separation. */
+/** Derivação de subchaves HKDF-SHA-256 (RFC 5869) com separação explícita de contexto do RootL Ark. */
 public final class HkdfSha256 implements SubkeyDerivationPort {
     @Override
     public byte[] derive(byte[] inputKeyMaterial, byte[] salt, byte[] info, int outputBytes) {

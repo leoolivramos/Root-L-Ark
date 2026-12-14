@@ -1,6 +1,6 @@
 package io.rootl.core.ports;
 
-/** Port for AEAD encryption and decryption (AES-256-GCM in v1). */
+/** Porta para cifragem e decifragem autenticada AEAD (AES-256-GCM na v1). */
 public interface CipherPort {
     byte[] encrypt(byte[] key, byte[] nonce, byte[] plaintext, byte[] aad);
 

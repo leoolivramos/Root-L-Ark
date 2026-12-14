@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Deterministic 40-byte structural footer enabling truncation detection and layout validation.
+ * Rodapé estrutural determinístico de 40 bytes que permite detectar truncamento e validar o layout final.
  */
 public record ContainerFooter(
         int formatMajor,

@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-/** Selects pre-encryption compression based on file extension to avoid wasting CPU on already-compressed media. */
+/** Define a compressão pré-cifragem conforme a extensão do arquivo, evitando desperdício de CPU em mídias já comprimidas. */
 public final class CompressionPolicy {
     private static final Set<String> INCOMPRESSIBLE_EXTENSIONS = Set.of(
             "jpg", "jpeg", "png", "webp", "gif", "avif", "heic",

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Granular verification verdict for a single stored object and its chunk Merkle tree.
+ * Parecer granular de verificação para um objeto armazenado e sua respectiva árvore de Merkle por chunks.
  */
 public record ObjectIntegrityVerdict(
         ObjectId objectId,

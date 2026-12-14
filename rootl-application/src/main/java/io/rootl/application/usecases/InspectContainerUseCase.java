@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Objects;
 
-/** Use cases for authenticating/opening a container and inspecting public or authenticated metadata. */
+/** Casos de uso para autenticar/abrir um contêiner e consultar informações públicas ou autenticadas. */
 public final class InspectContainerUseCase {
     private final ContainerCryptoSupport support;
 

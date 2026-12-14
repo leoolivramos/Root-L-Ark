@@ -3,7 +3,7 @@ package io.rootl.application.container;
 import java.nio.file.Path;
 import java.util.Objects;
 
-/** Options controlling compression policy, replacement, and base path resolution when adding objects. */
+/** Opções de compressão, substituição e diretório-base para inclusão de objetos no cofre. */
 public record AddObjectsOptions(
         CompressionMode compressionMode,
         boolean replaceExisting,

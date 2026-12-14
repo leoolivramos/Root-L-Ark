@@ -3,7 +3,7 @@ package io.rootl.crypto.kdf;
 import io.rootl.core.domain.ContainerLimits;
 import io.rootl.core.exceptions.SecurityLimitExceededException;
 
-/** Validated Argon2id KDF parameters bounded to prevent resource-exhaustion attacks. */
+/** Parâmetros validados do KDF Argon2id, limitados para evitar ataques de exaustão de recursos. */
 public record Argon2Params(int memoryKiB, int iterations, int parallelism) {
     public Argon2Params {
         if (memoryKiB < ContainerLimits.MIN_KDF_MEMORY_KIB || memoryKiB > ContainerLimits.MAX_KDF_MEMORY_KIB) {

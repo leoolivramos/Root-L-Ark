@@ -3,7 +3,7 @@ package io.rootl.application.container;
 import io.rootl.core.domain.ContainerLimits;
 import io.rootl.core.exceptions.SecurityLimitExceededException;
 
-/** Optional updated Argon2id parameters when rotating the container master password. */
+/** Parâmetros Argon2id opcionais para ajustar o custo durante a troca da senha-mestra. */
 public record PasswordChangeOptions(
         Integer kdfMemoryKiB,
         Integer kdfIterations,

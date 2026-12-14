@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Objects;
 
-/** Authenticated metadata entry describing a single object stored inside a .rootl container. */
+/** Entrada autenticada do manifesto com os metadados de um objeto armazenado no contêiner `.rootl`. */
 public record ObjectMetadata(
         ObjectId objectId,
         String relativePath,

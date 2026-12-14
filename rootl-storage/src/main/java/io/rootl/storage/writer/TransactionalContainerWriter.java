@@ -20,8 +20,8 @@ import java.nio.file.StandardOpenOption;
 import java.util.Objects;
 
 /**
- * Atomically writes or replaces a .rootl container using a temporary file in the same
- * directory, fsyncing before commit so write failures never corrupt the original vault.
+ * Grava ou substitui um contêiner `.rootl` de forma atômica usando arquivo temporário no mesmo diretório
+ * e `fsync` antes do commit, garantindo que falhas de escrita nunca corrompam o cofre original.
  */
 public final class TransactionalContainerWriter {
     private static final int IO_BUFFER_BYTES = 64 * 1024;

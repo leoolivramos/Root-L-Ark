@@ -1,6 +1,6 @@
 package io.rootl.core.exceptions;
 
-/** Thrown when a requested object path does not exist in the container manifest. */
+/** Lançada quando o caminho de objeto solicitado não existe no manifesto do contêiner. */
 public class ObjectNotFoundException extends RootlException {
     public ObjectNotFoundException(String message) {
         super(message);

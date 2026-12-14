@@ -11,8 +11,8 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Streams an input source into bounded chunks, applying optional pre-encryption Zstd compression
- * and delegating AEAD sealing without loading the full object into memory.
+ * Lê uma fonte de dados em streaming dividindo-a em chunks limitados, aplicando compressão Zstd
+ * opcional antes da cifragem AEAD sem carregar o arquivo inteiro na memória.
  */
 public final class ObjectChunkWriter {
     private ObjectChunkWriter() {

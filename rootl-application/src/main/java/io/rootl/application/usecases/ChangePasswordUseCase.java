@@ -14,8 +14,8 @@ import java.nio.file.Path;
 import java.util.Objects;
 
 /**
- * Use case for rotating the container master password (re-wrapping the existing DEK under a fresh
- * Argon2id salt/KEK and re-authenticating the manifest without re-encrypting stored object chunks).
+ * Caso de uso para trocar a senha-mestra do contêiner: re-encapsula a mesma DEK sob um novo salt/KEK
+ * Argon2id e reautentica o manifesto, mantendo a região dos objetos intacta sem re-cifrar os chunks.
  */
 public final class ChangePasswordUseCase {
     private final ContainerCryptoSupport support;

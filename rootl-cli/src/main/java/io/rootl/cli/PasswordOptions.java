@@ -12,7 +12,7 @@ import java.util.Objects;
 import picocli.CommandLine.Option;
 
 /**
- * Reusable Picocli options for supplying master passwords safely without command-line arguments.
+ * Opções reutilizáveis do Picocli para informar senhas-mestras de forma segura sem expô-las em argumentos posicionais.
  */
 final class PasswordOptions {
     @Option(names = "--password-file", description = "Read master password from a UTF-8 file (first line)")

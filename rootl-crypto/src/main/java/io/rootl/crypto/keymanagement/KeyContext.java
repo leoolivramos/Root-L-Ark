@@ -8,8 +8,8 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Holds an active DEK and optionally its container-scoped HKDF subkeys,
- * wiping all key material on {@link #close()}.
+ * Mantém em memória a DEK ativa e suas subchaves HKDF vinculadas ao contêiner,
+ * zerando todo o material sensível ao executar {@link #close()}.
  */
 public final class KeyContext implements AutoCloseable {
     private final byte[] dek;

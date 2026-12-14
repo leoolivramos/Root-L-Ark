@@ -30,7 +30,7 @@ import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 import picocli.CommandLine.Spec;
 
-/** CLI adapter for RootL Ark (.rootl) secure multimedia containers. */
+/** Adaptador de linha de comando (CLI) do RootL Ark para manipulação de contêineres `.rootl`. */
 @Command(
         name = "rootl",
         mixinStandardHelpOptions = true,

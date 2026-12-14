@@ -10,7 +10,7 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/** AES-256-GCM authenticated encryption implementation of {@link CipherPort}. */
+/** Implementação de {@link CipherPort} utilizando cifragem autenticada AES-256-GCM. */
 public final class AesGcmCipher implements CipherPort {
     private static final String TRANSFORMATION = "AES/GCM/NoPadding";
     private static final int TAG_BITS = ContainerLimits.GCM_TAG_BYTES * 8;

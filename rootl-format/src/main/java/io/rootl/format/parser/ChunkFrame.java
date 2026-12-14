@@ -12,7 +12,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Deterministic binary frame for an individual encrypted object chunk.
+ * Quadro binário determinístico que representa um único chunk cifrado de objeto.
  */
 public record ChunkFrame(
         int chunkIndex,

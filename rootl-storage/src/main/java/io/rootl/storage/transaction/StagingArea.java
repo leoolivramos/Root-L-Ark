@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 
-/** Temporary disk-backed staging area for streaming object chunks before assembling the final container. */
+/** Área temporária em disco usada para gravar chunks em streaming antes da montagem final do contêiner. */
 public final class StagingArea implements AutoCloseable {
     private static final int IO_BUFFER_BYTES = 64 * 1024;
     private final Path stagingFile;

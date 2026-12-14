@@ -3,7 +3,7 @@ package io.rootl.core.model;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Unique 128-bit identifier for a stored object, independent of file name or path. */
+/** Identificador único de 128 bits de um objeto armazenado, independente do nome ou caminho do arquivo. */
 public record ObjectId(UUID value) {
     public ObjectId {
         Objects.requireNonNull(value, "ObjectId value must not be null");

@@ -6,8 +6,8 @@ import java.nio.ByteOrder;
 import java.util.Objects;
 
 /**
- * Deterministic 96-bit chunk nonce builder:
- * 4-byte per-object random prefix || 8-byte big-endian chunk index.
+ * Construtor determinístico de nonces de 96 bits por chunk:
+ * 4 bytes de prefixo aleatório do objeto seguidos de 8 bytes do índice em Big-Endian.
  */
 public final class ChunkNonce {
     public static final int PREFIX_BYTES = 4;

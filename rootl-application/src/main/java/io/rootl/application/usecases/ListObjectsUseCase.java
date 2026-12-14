@@ -8,7 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
-/** Use case for listing authenticated object entries stored inside a .rootl container. */
+/** Caso de uso para listar os objetos autenticados armazenados dentro de um contêiner `.rootl`. */
 public final class ListObjectsUseCase {
     private final ContainerCryptoSupport support;
 

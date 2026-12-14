@@ -11,8 +11,8 @@ import java.io.OutputStream;
 import java.util.Objects;
 
 /**
- * Streams and authenticates sequential {@link ChunkFrame} records for a single object,
- * verifying chunk counts and reconstructed original byte size.
+ * Lê e autentica em streaming os registros {@link ChunkFrame} sequenciais de um objeto,
+ * conferindo a contagem de blocos e o tamanho original reconstruído.
  */
 public final class ObjectChunkReader {
     private ObjectChunkReader() {

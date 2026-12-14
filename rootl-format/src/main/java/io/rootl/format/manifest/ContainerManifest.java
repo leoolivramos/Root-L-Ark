@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/** Decrypted manifest catalog containing container timestamps, global Merkle root, and object entries. */
+/** Catálogo descriptografado do manifesto, reunindo timestamps do cofre, raiz global de Merkle e entradas de objetos. */
 public record ContainerManifest(
         long containerCreatedAtEpochMs,
         long containerUpdatedAtEpochMs,

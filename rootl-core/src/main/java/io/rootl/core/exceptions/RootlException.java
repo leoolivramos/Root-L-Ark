@@ -1,6 +1,6 @@
 package io.rootl.core.exceptions;
 
-/** Base unchecked exception for all RootL Ark domain and processing errors. */
+/** Exceção base não checada para falhas de domínio, formato e processamento no RootL Ark. */
 public class RootlException extends RuntimeException {
     public RootlException(String message) {
         super(message);

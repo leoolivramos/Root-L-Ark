@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Aggregated container verification report covering layout, global Merkle root, and per-object verdicts.
+ * Relatório consolidado da verificação do contêiner, cobrindo layout físico, raiz global de Merkle e pareceres por objeto.
  */
 public record ContainerIntegrityReport(
         boolean valid,

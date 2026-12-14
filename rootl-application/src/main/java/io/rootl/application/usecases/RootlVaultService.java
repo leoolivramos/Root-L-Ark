@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Facade exposing all RootL Ark container application use cases.
+ * Fachada principal que expõe todos os casos de uso de aplicação para contêineres RootL Ark.
  */
 public final class RootlVaultService {
     private final CreateContainerUseCase createUseCase;

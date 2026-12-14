@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Application-level container verification report exposed to adapters such as {@code rootl-cli}.
+ * Relatório de verificação na camada de aplicação exposto para adaptadores como a CLI.
  */
 public record VerificationReport(
         boolean valid,

@@ -1,6 +1,6 @@
 package io.rootl.format.header;
 
-/** Binary constants for ROOTL Format v1.0. */
+/** Constantes binárias oficiais do formato ROOTL v1.0. */
 public final class FormatConstants {
     public static final byte[] MAGIC = new byte[] {'R', 'O', 'O', 'T', 'L', 0x00, 0x01, 0x0A};
     public static final int FORMAT_MAJOR = 1;

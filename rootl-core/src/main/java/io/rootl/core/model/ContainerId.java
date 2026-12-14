@@ -3,7 +3,7 @@ package io.rootl.core.model;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Unique 128-bit identifier for a .rootl container. */
+/** Identificador único de 128 bits atribuído a cada contêiner `.rootl`. */
 public record ContainerId(UUID value) {
     public ContainerId {
         Objects.requireNonNull(value, "ContainerId value must not be null");

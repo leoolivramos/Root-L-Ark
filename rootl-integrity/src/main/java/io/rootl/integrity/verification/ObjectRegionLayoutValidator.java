@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Validates that object byte spans reside strictly within the container's OBJECT REGION,
- * do not overlap, match the footer object count, and cover the region without orphan bytes.
+ * Valida se os intervalos de bytes dos objetos ficam estritamente dentro da `OBJECT REGION`,
+ * sem sobreposições, batendo com a contagem do rodapé e sem bytes órfãos na região.
  */
 public final class ObjectRegionLayoutValidator {
     public record ObjectSpan(ObjectId objectId, String relativePath, long offset, long encodedBytes) {

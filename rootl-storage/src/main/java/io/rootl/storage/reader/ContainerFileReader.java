@@ -17,8 +17,8 @@ import java.nio.file.StandardOpenOption;
 import java.util.Objects;
 
 /**
- * Reads container preludes, validates structural footers, and opens seekable object streams
- * at exact offsets without scanning unrelated objects.
+ * Lê o prelúdio do contêiner, valida o rodapé estrutural e abre fluxos posicionados diretamente
+ * nos offsets exatos dos objetos, sem precisar varrer arquivos não relacionados.
  */
 public final class ContainerFileReader {
     private static final int IO_BUFFER_BYTES = 64 * 1024;

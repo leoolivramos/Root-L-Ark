@@ -2,7 +2,7 @@ package io.rootl.core.model;
 
 import io.rootl.core.exceptions.InvalidFormatException;
 
-/** Supported pre-encryption compression algorithms for stored objects. */
+/** Algoritmos de compressão aceitos antes da cifragem dos blocos de um objeto. */
 public enum CompressionAlgorithm {
     NONE(0x00),
     ZSTD(0x01);

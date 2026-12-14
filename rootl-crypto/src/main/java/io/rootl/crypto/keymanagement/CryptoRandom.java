@@ -4,7 +4,7 @@ import io.rootl.core.domain.ContainerLimits;
 import io.rootl.core.ports.RandomGeneratorPort;
 import java.security.SecureRandom;
 
-/** CSPRNG provider for salts, DEKs, GCM nonces, and chunk nonce prefixes. */
+/** Gerador CSPRNG para salts, DEKs, nonces GCM e prefixos de nonce por objeto. */
 public final class CryptoRandom implements RandomGeneratorPort {
     private static final int NONCE_PREFIX_BYTES = 4;
     private final SecureRandom secureRandom = new SecureRandom();

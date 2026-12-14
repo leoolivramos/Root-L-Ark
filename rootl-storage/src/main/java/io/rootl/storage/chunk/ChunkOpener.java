@@ -1,6 +1,6 @@
 package io.rootl.storage.chunk;
 
-/** Port-style functional contract to authenticate and decrypt a single chunk payload. */
+/** Contrato funcional para autenticar e decifrar o payload de um único chunk. */
 @FunctionalInterface
 public interface ChunkOpener {
     byte[] open(int chunkIndex, byte[] nonce, byte[] ciphertextWithTag, int plaintextLength);

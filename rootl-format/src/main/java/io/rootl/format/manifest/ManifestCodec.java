@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Deterministic Big-Endian binary serializer and defensive parser for decrypted {@link ContainerManifest} payloads.
+ * Serializador binário determinístico em Big-Endian e parser defensivo para o payload do {@link ContainerManifest}.
  */
 public final class ManifestCodec {
     private static final int FIXED_HEADER_BYTES = 8 + 8 + ContainerLimits.SHA256_BYTES + 4;

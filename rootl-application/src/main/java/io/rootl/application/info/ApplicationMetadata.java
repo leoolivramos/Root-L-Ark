@@ -1,6 +1,6 @@
 package io.rootl.application.info;
 
-/** Application metadata for RootL Ark. */
+/** Metadados institucionais e de versão da aplicação RootL Ark. */
 public final class ApplicationMetadata {
     public static final String PRODUCT_NAME = "RootL Ark";
     public static final String CONTAINER_EXTENSION = ".rootl";

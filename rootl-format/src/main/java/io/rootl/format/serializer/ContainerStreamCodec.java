@@ -12,8 +12,8 @@ import java.io.OutputStream;
 import java.util.Objects;
 
 /**
- * Stream-oriented .rootl v1 container layout reader and writer,
- * decoupled from filesystem APIs and cryptographic implementations.
+ * Leitor e escritor orientado a fluxo para o layout completo do contêiner `.rootl` v1,
+ * desacoplado de APIs de sistema de arquivos e de implementações criptográficas.
  */
 public final class ContainerStreamCodec {
     private static final int COPY_BUFFER_BYTES = 64 * 1024;

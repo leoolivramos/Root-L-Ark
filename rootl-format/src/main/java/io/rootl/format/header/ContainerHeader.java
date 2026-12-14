@@ -10,8 +10,8 @@ import java.util.Arrays;
 import java.util.Objects;
 
 /**
- * Deterministic 64-byte external header for .rootl v1 containers.
- * <p>Decoupled from cryptographic libraries and filesystem I/O.</p>
+ * Cabeçalho externo determinístico de 64 bytes para contêineres `.rootl` v1.
+ * <p>Mantido desacoplado de bibliotecas criptográficas e de E/S em sistema de arquivos.</p>
  */
 public record ContainerHeader(
         int formatMajor,

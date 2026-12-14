@@ -9,7 +9,7 @@ import java.util.Objects;
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
 import org.bouncycastle.crypto.params.Argon2Parameters;
 
-/** Argon2id key derivation implementation backed by Bouncy Castle. */
+/** Implementação da derivação de chaves Argon2id utilizando o provedor Bouncy Castle. */
 public final class Argon2KeyDerivation implements KeyDerivationPort {
     @Override
     public byte[] deriveKey(char[] password, byte[] salt, int memoryKiB, int iterations, int parallelism, int outputBytes) {
@@ -32,8 +32,8 @@ public final class Argon2KeyDerivation implements KeyDerivationPort {
     }
 
     /**
-     * Package-accessible helper for RFC 9106 test vectors that specify exact parameters
-     * outside default container bounds.
+     * Auxiliar acessível no pacote para validar vetores oficiais da RFC 9106 que usam
+     * parâmetros fora das faixas padrão do contêiner.
      */
     byte[] deriveRawUnchecked(byte[] passwordBytes, byte[] salt, int memoryKiB, int iterations, int parallelism, int outputBytes) {
         Argon2Parameters params = new Argon2Parameters.Builder(Argon2Parameters.ARGON2_id)
