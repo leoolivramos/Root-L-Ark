@@ -85,4 +85,68 @@ public final class ContainerFileReader {
             throw ex;
         }
     }
+
+    public static InputStream openBoundedStreamAt(Path containerPath, long offset, long length) throws IOException {
+        Objects.requireNonNull(containerPath, "containerPath must not be null");
+        if (offset < 0 || length < 0) {
+            throw new InvalidFormatException("Negative offset or length: " + offset + ", " + length);
+        }
+        long fileSize = Files.size(containerPath);
+        if (offset > fileSize || length > fileSize - offset) {
+            throw new InvalidFormatException(
+                    "Bounded stream range [" + offset + ", +" + length + ") exceeds file size " + fileSize);
+        }
+        FileChannel channel = FileChannel.open(containerPath, StandardOpenOption.READ);
+        try {
+            channel.position(offset);
+            InputStream bounded = new BoundedInputStream(
+                    new BufferedInputStream(Channels.newInputStream(channel), IO_BUFFER_BYTES),
+                    length
+            );
+            return bounded;
+        } catch (IOException | RuntimeException ex) {
+            channel.close();
+            throw ex;
+        }
+    }
+
+    private static final class BoundedInputStream extends InputStream {
+        private final InputStream delegate;
+        private long remaining;
+
+        BoundedInputStream(InputStream delegate, long remaining) {
+            this.delegate = delegate;
+            this.remaining = remaining;
+        }
+
+        @Override
+        public int read() throws IOException {
+            if (remaining <= 0) {
+                return -1;
+            }
+            int b = delegate.read();
+            if (b != -1) {
+                remaining--;
+            }
+            return b;
+        }
+
+        @Override
+        public int read(byte[] b, int off, int len) throws IOException {
+            if (remaining <= 0) {
+                return -1;
+            }
+            int maxRead = (int) Math.min(len, remaining);
+            int n = delegate.read(b, off, maxRead);
+            if (n > 0) {
+                remaining -= n;
+            }
+            return n;
+        }
+
+        @Override
+        public void close() throws IOException {
+            delegate.close();
+        }
+    }
 }

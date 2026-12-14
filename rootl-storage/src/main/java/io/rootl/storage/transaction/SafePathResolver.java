@@ -9,10 +9,8 @@ public final class SafePathResolver {
     private SafePathResolver() {
     }
 
-    public static Path resolveExtractionTarget(Path destinationRoot, String relativePath) {
-        Objects.requireNonNull(destinationRoot, "destinationRoot must not be null");
+    public static String validateAndNormalizeRelativePath(String relativePath) {
         Objects.requireNonNull(relativePath, "relativePath must not be null");
-
         if (relativePath.isBlank() || relativePath.startsWith("/") || relativePath.startsWith("\\")
                 || relativePath.contains("\0") || relativePath.matches("^[A-Za-z]:.*")) {
             throw new SecurityLimitExceededException("Unsafe relative path rejected: " + relativePath);
@@ -24,6 +22,12 @@ public final class SafePathResolver {
                 throw new SecurityLimitExceededException("Invalid path segment in: " + relativePath);
             }
         }
+        return posixNormalized;
+    }
+
+    public static Path resolveExtractionTarget(Path destinationRoot, String relativePath) {
+        Objects.requireNonNull(destinationRoot, "destinationRoot must not be null");
+        String posixNormalized = validateAndNormalizeRelativePath(relativePath);
 
         Path base = destinationRoot.toAbsolutePath().normalize();
         Path resolved = base.resolve(posixNormalized).normalize();
