@@ -2,19 +2,19 @@
 
 **RootL Ark** é um cofre digital e formato de contêiner criptográfico (`.rootl`) pensado para guardar documentos, imagens, áudios, vídeos e diretórios inteiros dentro de um único arquivo portátil, verificável e independente de plataforma.
 
-A ideia central do projeto é simples: em vez de espalhar arquivos sensíveis ou depender de formatos que expõem nomes e metadados, tudo vai para dentro de um único contêiner binário especificado de forma aberta. O executável em **Java 25 LTS** é a implementação de referência, mas o formato `.rootl` v1 foi desenhado para que qualquer linguagem consiga ler e validar o arquivo no futuro.
+A ideia central do projeto é simples: em vez de espalhar arquivos sensíveis ou depender de formatos que expõem nomes e metadados, tudo vai para dentro de um único contêiner binário especificado de forma aberta. A implementação de referência em **Java 25 LTS** implementa integralmente a especificação `.rootl` v1.0, desenhada para que qualquer linguagem consiga ler e validar o arquivo no futuro.
 
 ---
 
-## O que já funciona hoje
+## Recursos Disponíveis (v1.0.0)
 
-O projeto está em desenvolvimento incremental por fases:
-
-- **Núcleo e Build:** Estrutura modular em Gradle com compilação estrita para Java 25 LTS (`--release 25`).
-- **Motor criptográfico:** Derivação de chave com **Argon2id**, separação de subchaves com **HKDF-SHA-256**, cifragem autenticada **AES-256-GCM**, encapsulamento de DEK (`KeyEnvelope`) e geração segura com CSPRNG.
-- **Formato binário `.rootl` v1:** Codecs determinísticos em Big-Endian para cabeçalho (64 bytes), envelope de chave (64 bytes), manifesto criptografado, frames de blocos (`ChunkFrame`) e rodapé estrutural (40 bytes), com limites rígidos contra cabeçalhos malformados.
-- **Base de integridade e segurança:** Árvore de Merkle SHA-256 com separação de domínio entre folhas e nós internos, proteção contra *path traversal* na extração e estrutura inicial da CLI com Picocli.
-- **Próximos passos:** Leitura/escrita de objetos em streaming com blocos de 4 MiB e compressão Zstandard opcional, verificação completa de integridade, comandos finais da CLI e benchmarks JMH.
+- **Núcleo e Build:** Estrutura modular em Gradle com compilação estrita para Java 25 LTS (`--release 25` e `-Xlint:all,-serial -Werror`).
+- **Motor Criptográfico:** Derivação de chave com **Argon2id**, separação de subchaves com **HKDF-SHA-256**, cifragem autenticada **AES-256-GCM**, encapsulamento de DEK (`KeyEnvelope`) e geração segura com CSPRNG.
+- **Formato Binário `.rootl` v1:** Codecs determinísticos em Big-Endian para cabeçalho (64 bytes), envelope de chave (64 bytes), manifesto criptografado, frames de blocos (`ChunkFrame`) e rodapé estrutural (40 bytes), com limites rígidos contra cabeçalhos malformados.
+- **Armazenamento por Streaming:** Inclusão e extração com blocos configuráveis (padrão de 4 MiB), compressão **Zstandard** opcional por tipo de mídia (`AUTO`, `NONE`, `ZSTD`), proteção contra *path traversal* (`SafePathResolver`) e reescrita transacional atômica (`StagingArea` + `fsync`).
+- **Integridade Verificável:** Árvore de Merkle SHA-256 com separação de domínio entre folhas e nós internos, provas de inclusão (`MerkleProof`), validação de layout da `OBJECT REGION` e diagnóstico granular por chunk.
+- **CLI Funcional (`rootl`):** Todos os comandos implementados com Picocli, entrada de senha mascarada no console ou via `--password-file`, `--password-env` e `--password-stdin`, incluindo rotação de senha sem re-cifrar os objetos.
+- **Validação e Benchmarks:** Suíte completa de testes unitários, integração, matriz de adulteração, fuzzing de parsers binários e benchmarks JMH (`100 KB`, `10 MB`, `100 MB` e `Argon2id`).
 
 ---
 
@@ -26,11 +26,11 @@ O código é dividido em módulos Gradle inspirados em Arquitetura Hexagonal, ma
 - `rootl-crypto` — Implementação de Argon2id (via Bouncy Castle), HKDF-SHA-256, AES-256-GCM, `KeyContext` com limpeza de memória ao fechar e construção de nonces/AAD.
 - `rootl-format` — Especificação executável do formato `.rootl` v1 (`ContainerHeader`, `KeyEnvelope`, `ContainerManifest`, `ManifestEnvelope`, `ChunkFrame`, `ContainerFooter` e `ContainerStreamCodec`). Depende apenas de `rootl-core`.
 - `rootl-storage` — Camada de streaming, chunking, compressão Zstandard opcional (`zstd-jni`), validação segura de caminhos (`SafePathResolver`) e transações atômicas.
-- `rootl-integrity` — Cálculo de hashes e árvore de Merkle SHA-256 (`Sha256MerkleTree`).
-- `rootl-application` — Orquestração dos casos de uso (`create`, `open`, `add`, `extract`, `remove`, `verify`, `password`).
+- `rootl-integrity` — Cálculo de hashes, árvore de Merkle SHA-256 (`Sha256MerkleTree`), provas de inclusão (`MerkleProof`) e verificação granular de objetos/layout.
+- `rootl-application` — Orquestração dos casos de uso (`create`, `open`, `add`, `list`, `info`, `extract`, `extract-all`, `remove`, `verify`, `password change`).
 - `rootl-cli` — Interface de linha de comando construída com Picocli (`rootl`).
 - `rootl-benchmarks` — Micro e macrobenchmarks com JMH.
-- `rootl-tests` — Testes de integração ponta a ponta, rotação de senha, adulteração e fuzzing dos parsers.
+- `rootl-tests` — Testes de integração ponta a ponta, rotação de senha, matriz de adulteração e fuzzing dos parsers.
 
 ---
 
@@ -50,21 +50,7 @@ Todos os inteiros são gravados em **Big-Endian** e nenhuma estrutura usa serial
 
 ---
 
-## Segurança e Limites de Escopo
-
-**O que o RootL Ark protege:**
-- Confidencialidade dos dados e dos metadados (nomes, diretórios e tamanhos não ficam expostos).
-- Resistência offline a força bruta na senha via Argon2id.
-- Detecção de alteração, remoção, truncamento ou reordenação de blocos via AES-256-GCM + AAD + Merkle Tree.
-- Bloqueio de *path traversal* na extração e preservação do cofre original em falhas de escrita por meio de reescrita transacional.
-
-**Fora de escopo:**
-- Máquina já comprometida por malware, keylogger ou leitura direta de RAM enquanto o cofre estiver aberto.
-- Exclusão maliciosa do arquivo no disco ou análise do tamanho total do contêiner.
-
----
-
-## Build, Testes e Execução
+## Build, Testes, Empacotamento e Execução
 
 Pré-requisitos: **Java 25 LTS** (ou superior compilando com `--release 25`) e **Gradle 9.x**.
 
@@ -72,26 +58,31 @@ Pré-requisitos: **Java 25 LTS** (ou superior compilando com `--release 25`) e *
 # Compilar todos os módulos e rodar a suíte completa de testes
 gradle check
 
-# Rodar apenas os testes
-gradle test
+# Gerar distribuição standalone da CLI 'rootl'
+gradle :rootl-cli:installDist :rootl-cli:distZip
 
-# Ver os comandos disponíveis na CLI
-gradle :rootl-cli:run --args="--help"
+# Executar a CLI empacotada
+./rootl-cli/build/install/rootl/bin/rootl --help
+
+# Executar benchmarks JMH
+gradle :rootl-benchmarks:runJmh
 ```
 
 ---
 
-## Comandos Previstos da CLI
+## Comandos da CLI (`rootl`)
 
 ```text
-rootl create <arquivo.rootl>
+rootl create <arquivo.rootl> [--memory-kib <kib>] [--iterations <n>] [--chunk-size <bytes>] [--force]
 rootl open <arquivo.rootl>
-rootl add <arquivo.rootl> <caminho...>
+rootl add <arquivo.rootl> <caminho...> [--compression AUTO|NONE|ZSTD] [--replace] [--base-dir <dir>]
 rootl list <arquivo.rootl>
-rootl info <arquivo.rootl>
-rootl extract <arquivo.rootl> <objeto>
-rootl extract-all <arquivo.rootl> <destino>
-rootl remove <arquivo.rootl> <objeto>
-rootl verify <arquivo.rootl>
+rootl info <arquivo.rootl> [--public-only]
+rootl extract <arquivo.rootl> <objeto> [--out <destino>]
+rootl extract-all <arquivo.rootl> <diretorio-saida>
+rootl remove <arquivo.rootl> <objeto...>
+rootl verify <arquivo.rootl> [--merkle-only]
 rootl password change <arquivo.rootl>
 ```
+
+Para automação sem console interativo, utilize `--password-file <arquivo>`, `--password-env <VAR>` ou `--password-stdin` (e `--new-password-file` / `--new-password-env` na troca de senha).
