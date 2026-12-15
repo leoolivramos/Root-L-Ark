@@ -7,6 +7,7 @@ include(
     "rootl-storage",
     "rootl-integrity",
     "rootl-application",
+    "rootl-ui",
     "rootl-cli",
     "rootl-benchmarks",
     "rootl-tests"
