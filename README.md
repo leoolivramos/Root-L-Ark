@@ -28,6 +28,7 @@ O código é dividido em módulos Gradle inspirados em Arquitetura Hexagonal, ma
 - `rootl-storage` — Camada de streaming, chunking, compressão Zstandard opcional (`zstd-jni`), validação segura de caminhos (`SafePathResolver`) e transações atômicas.
 - `rootl-integrity` — Cálculo de hashes, árvore de Merkle SHA-256 (`Sha256MerkleTree`), provas de inclusão (`MerkleProof`) e verificação granular de objetos/layout.
 - `rootl-application` — Orquestração dos casos de uso (`create`, `open`, `add`, `list`, `info`, `extract`, `extract-all`, `remove`, `verify`, `password change`).
+- `rootl-ui` — Interface interativa guiada no terminal (TUI), acionada via `rootl ui`.
 - `rootl-cli` — Interface de linha de comando construída com Picocli (`rootl`).
 - `rootl-benchmarks` — Micro e macrobenchmarks com JMH.
 - `rootl-tests` — Testes de integração ponta a ponta, rotação de senha, matriz de adulteração e fuzzing dos parsers.
@@ -83,6 +84,7 @@ rootl extract-all <arquivo.rootl> <diretorio-saida>
 rootl remove <arquivo.rootl> <objeto...>
 rootl verify <arquivo.rootl> [--merkle-only]
 rootl password change <arquivo.rootl>
+rootl ui [<arquivo.rootl>]
 ```
 
 Para automação sem console interativo, utilize `--password-file <arquivo>`, `--password-env <VAR>` ou `--password-stdin` (e `--new-password-file` / `--new-password-env` na troca de senha).
