@@ -14,6 +14,8 @@ import io.rootl.core.domain.ContainerLimits;
 import io.rootl.core.exceptions.RootlException;
 import io.rootl.core.model.ContainerId;
 import io.rootl.core.model.ObjectMetadata;
+import io.rootl.ui.RootlTui;
+import io.rootl.ui.TerminalIo;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Path;
@@ -47,6 +49,7 @@ import picocli.CommandLine.Spec;
                 RootlArkCli.RemoveCommand.class,
                 RootlArkCli.VerifyCommand.class,
                 RootlArkCli.PasswordCommand.class,
+                RootlArkCli.UiCommand.class,
                 CommandLine.HelpCommand.class
         }
 )
@@ -568,6 +571,20 @@ public final class RootlArkCli implements Callable<Integer> {
                 }
                 return PasswordOptions.readInteractive("New master password", true);
             }
+        }
+    }
+
+    @Command(name = "ui", description = "Abrir interface interativa guiada no terminal (TUI)")
+    static final class UiCommand implements Callable<Integer> {
+        @picocli.CommandLine.ParentCommand
+        RootlArkCli parent;
+
+        @Parameters(index = "0", arity = "0..1", description = "Arquivo .rootl opcional para selecionar inicialmente")
+        Path container;
+
+        @Override
+        public Integer call() {
+            return new RootlTui(parent.vaultService, TerminalIo.system()).run(container);
         }
     }
 }
